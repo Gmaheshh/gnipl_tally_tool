@@ -1,0 +1,59 @@
+{
+  "Atlas Copco (India) Ltd": {
+    "aliases": [
+      "ATLAS COPCO (INDIA) PRIVATE LIMITED",
+      "ATLAS COPCO (INDIA) PRIVATE LTD",
+      "ATLAS COPCO (INDIA) LTD",
+      "ATLAS COPCO"
+    ],
+    "field_patterns": {
+      "supplier_name": [
+        "(Atlas Copco \\(India\\) Private (?:Limited|Ltd)\\.?)"
+      ],
+      "document_type": [
+        "\\bCredit Note\\b"
+      ],
+      "document_number": [
+        "(?:Invoice No\\.?|Credit Note No\\.?)\\s*[\\n\\r\\s:.-]+([A-Z]{1,4}\\d{6,})",
+        "\\b(CK\\d{10,})\\b"
+      ],
+      "document_date": [
+        "(?:Invoice Date|Credit Note Date)\\s*[\\n\\r\\s:.-]+(\\d{2}[./-]\\d{2}[./-]\\d{4})"
+      ],
+      "po_number": [
+        "(?:Purchase Order No\\.?)\\s*[\\n\\r\\s:.-]+([A-Z0-9/\\-]+)"
+      ],
+      "original_invoice_number": [
+        "(?:Original Invoice No\\.?)\\s*[\\n\\r\\s:.-]+([A-Z]{1,4}\\d{6,})"
+      ],
+      "original_invoice_date": [
+        "(?:Original Invoice date|Original Invoice Date)\\s*[\\n\\r\\s:.-]+(\\d{2}[./-]\\d{2}[./-]\\d{4})"
+      ],
+      "item_description": [
+        "\\d{6,}\\s+([A-Z0-9\\-\\+\\/\\s]{4,}?)\\s+\\d+(?:\\.\\d+)?\\s+(?:PC|PCS|NOS|EA|SET|KG)\\s+[0-9,]+\\.\\d{2}\\s+[0-9,]+\\.\\d{2}"
+      ],
+      "hsn_sac": [
+        "HSN/SAC Code\\s*[:\\-]?\\s*([0-9A-Z]{4,})"
+      ],
+      "quantity": [
+        "\\d{6,}\\s+[A-Z0-9\\-\\+\\/\\s]{4,}?\\s+(\\d+(?:\\.\\d+)?)\\s+(?:PC|PCS|NOS|EA|SET|KG)\\s+[0-9,]+\\.\\d{2}\\s+[0-9,]+\\.\\d{2}"
+      ],
+      "unit": [
+        "\\d{6,}\\s+[A-Z0-9\\-\\+\\/\\s]{4,}?\\s+\\d+(?:\\.\\d+)?\\s+(PC|PCS|NOS|EA|SET|KG)\\s+[0-9,]+\\.\\d{2}\\s+[0-9,]+\\.\\d{2}"
+      ],
+      "taxable_value": [
+        "Subtotal\\s*([0-9,]+\\.\\d{2})",
+        "\\d{6,}\\s+[A-Z0-9\\-\\+\\/\\s]{4,}?\\s+\\d+(?:\\.\\d+)?\\s+(?:PC|PCS|NOS|EA|SET|KG)\\s+[0-9,]+\\.\\d{2}\\s+([0-9,]+\\.\\d{2})"
+      ],
+      "cgst": [
+        "CGST(?:\\s*\\(\\d+%?\\))?\\s*[:\\-]?\\s*([0-9,]+\\.\\d{2})"
+      ],
+      "sgst": [
+        "SGST(?:\\s*\\(\\d+%?\\))?\\s*[:\\-]?\\s*([0-9,]+\\.\\d{2})"
+      ],
+      "grand_total": [
+        "Grand Total\\s*([0-9,]+\\.\\d{2})"
+      ]
+    }
+  }
+}

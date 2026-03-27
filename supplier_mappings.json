@@ -1,0 +1,52 @@
+{
+  "default": {
+    "aliases": [],
+    "voucher_type_by_document": {
+      "purchase_invoice": "Purchase",
+      "credit_note": "Debit Note",
+      "debit_note": "Credit Note",
+      "packing_list": "Memo Voucher",
+      "other": "Journal"
+    },
+    "ledgers": {
+      "party": "Sundry Creditors",
+      "purchase": "Purchase Ledger",
+      "purchase_reversal": "Purchase Return",
+      "cgst_input": "Input CGST",
+      "sgst_input": "Input SGST",
+      "igst_input": "Input IGST",
+      "cgst_reversal": "Input CGST Reversal",
+      "sgst_reversal": "Input SGST Reversal",
+      "igst_reversal": "Input IGST Reversal"
+    }
+  },
+  "Atlas Copco (India) Private Limited": {
+    "aliases": [
+      "ATLAS COPCO (INDIA) PRIVATE LIMITED",
+      "ATLAS COPCO (INDIA) LTD",
+      "ATLAS COPCO (INDIA) LIMITED",
+      "Atlas Copco (India) Ltd",
+      "ATLAS COPCO INDIA PVT LTD",
+      "ATLAS COPCO"
+    ],
+    "voucher_type_by_document": {
+      "purchase_invoice": "Purchase",
+      "credit_note": "Debit Note",
+      "debit_note": "Credit Note",
+      "packing_list": "Memo Voucher",
+      "other": "Journal"
+    },
+    "ledgers": {
+      "party": "Atlas Copco (India) Ltd",
+      "purchase": "Purchase Local (RD) @18%",
+      "purchase_reversal": "Purchase Local (RD) @18%",
+      "cgst_input": "CGST - 9%",
+      "sgst_input": "SGST - 9%",
+      "igst_input": "Input IGST",
+      "cgst_reversal": "CGST - 9%",
+      "sgst_reversal": "SGST - 9%",
+      "igst_reversal": "Input IGST Reversal"
+    },
+    "narration_template": "Being vendor credit note {document_number} dated {document_date} against original invoice {original_invoice_number} for {item_description}"
+  }
+}

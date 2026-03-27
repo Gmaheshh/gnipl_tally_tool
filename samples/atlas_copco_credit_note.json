@@ -1,0 +1,66 @@
+{
+  "extracted_fields": {
+    "supplier_name": "Atlas Copco (India) Private Limited",
+    "supplier_gstin": null,
+    "document_type": "credit_note",
+    "document_type_label": "Vendor Credit Note",
+    "document_number": "CK2527101632",
+    "document_date": "26-03-2026",
+    "po_number": null,
+    "original_invoice_number": "FK2527142793",
+    "original_invoice_date": null,
+    "item_description": "FILTER KIT DD180+",
+    "hsn_sac": null,
+    "quantity": 5.0,
+    "unit": null,
+    "taxable_value": 202518.8,
+    "cgst": 18226.69,
+    "sgst": 18226.69,
+    "igst": null,
+    "grand_total": 238972.18,
+    "items": [
+      {
+        "description": "FILTER KIT DD180+",
+        "hsn_sac": null,
+        "quantity": 5.0,
+        "unit": null,
+        "taxable_value": 202518.8
+      }
+    ],
+    "raw_text": "",
+    "warnings": [],
+    "source_file": "atlas_copco_credit_note_sample.txt"
+  },
+  "voucher": {
+    "voucher_type": "Debit Note",
+    "document_type": "credit_note",
+    "party_ledger": "Atlas Copco (India) Private Limited",
+    "supplier_name": "Atlas Copco (India) Private Limited",
+    "document_number": "CK2527101632",
+    "document_date": "26-03-2026",
+    "narration": "Vendor Credit Note CK2527101632 dated 26-03-2026 against original invoice FK2527142793 for Atlas Copco (India) Private Limited",
+    "entries": [
+      {
+        "ledger": "Atlas Copco (India) Private Limited",
+        "amount": 238972.18,
+        "entry_type": "debit"
+      },
+      {
+        "ledger": "Compressor Spares Purchase Reversal",
+        "amount": 202518.8,
+        "entry_type": "credit"
+      },
+      {
+        "ledger": "Input CGST Reversal",
+        "amount": 18226.69,
+        "entry_type": "credit"
+      },
+      {
+        "ledger": "Input SGST Reversal",
+        "amount": 18226.69,
+        "entry_type": "credit"
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,9 @@
+.venv/
+.venv313/
+__pycache__/
+*.pyc
+.DS_Store
+data/uploads/
+data/exports/
+data/audit_log.jsonl
+.streamlit/
