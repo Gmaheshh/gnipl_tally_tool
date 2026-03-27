@@ -8,11 +8,12 @@ from typing import Any
 import requests
 import streamlit as st
 
-from app import process_saved_file
 from audit_log import EXPORT_DIR, UPLOAD_DIR, ensure_data_dirs
 from classifier import document_type_label
 from extractor import ExtractedDocument
+from processor import process_saved_file
 from rules_engine import build_voucher
+from supplier_templates import upsert_template
 from tally_xml import voucher_to_tally_xml
 
 
@@ -54,6 +55,14 @@ def _get_backend_status() -> dict[str, Any]:
     return response.json()
 
 
+def _backend_available() -> bool:
+    try:
+        _get_backend_status()
+        return True
+    except Exception:
+        return False
+
+
 st.set_page_config(page_title="GNIPL Tally Voucher Tool", layout="wide")
 st.title("GNIPL Tally Voucher Automation")
 st.caption("Upload supplier PDFs or images, review extracted fields, correct errors, and export Tally XML.")
@@ -61,8 +70,9 @@ st.caption("Upload supplier PDFs or images, review extracted fields, correct err
 try:
     backend_status = _get_backend_status()
     st.caption(f"Processing mode: {backend_status.get('mode', 'ocr-template-rules')}")
-except Exception as exc:
-    st.warning(f"Backend status unavailable: {exc}")
+except Exception:
+    st.caption("Processing mode: ocr-template-rules")
+    st.info("Backend not detected. Running in Streamlit-only mode.")
 
 uploaded_files = st.file_uploader(
     "Upload purchase invoices, credit notes, packing lists, or scans",
@@ -70,7 +80,8 @@ uploaded_files = st.file_uploader(
     accept_multiple_files=True,
 )
 
-use_backend = st.toggle("Use FastAPI backend", value=True)
+backend_available = _backend_available()
+use_backend = st.toggle("Use FastAPI backend", value=backend_available, disabled=not backend_available)
 
 if st.button("Process documents", type="primary", disabled=not uploaded_files):
     saved_paths = [_save_uploaded_file(file) for file in uploaded_files]
@@ -163,7 +174,10 @@ for index, result in enumerate(results):
 
         if st.button("Save supplier template from reviewed fields", key=f"save_template_{index}"):
             try:
-                _save_template_with_backend(result["extracted_fields"])
+                if use_backend and backend_available:
+                    _save_template_with_backend(result["extracted_fields"])
+                else:
+                    upsert_template(result["extracted_fields"])
                 st.success("Supplier template saved. Future documents from this supplier will use it first.")
             except Exception as exc:
                 st.error(f"Template save failed: {exc}")

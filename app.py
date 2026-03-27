@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -9,8 +8,8 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from audit_log import EXPORT_DIR, UPLOAD_DIR, append_log, ensure_data_dirs
-from extractor import ExtractedDocument, extract_document
-from rules_engine import VoucherDraft, VoucherEntry, build_voucher
+from processor import process_saved_file
+from rules_engine import VoucherDraft, VoucherEntry
 from supplier_templates import load_templates, upsert_template
 from tally_xml import voucher_to_tally_xml
 
@@ -25,45 +24,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-def process_saved_file(path: Path) -> dict[str, Any]:
-    parsed: ExtractedDocument = extract_document(path)
-    voucher: VoucherDraft = build_voucher(parsed)
-    xml = voucher_to_tally_xml(voucher)
-    xml_path = EXPORT_DIR / f"{path.stem}.xml"
-    json_path = EXPORT_DIR / f"{path.stem}.json"
-    xml_path.write_text(xml, encoding="utf-8")
-    json_path.write_text(
-        json.dumps(
-            {
-                "extracted_fields": parsed.to_dict(),
-                "voucher": voucher.to_dict(),
-                "xml_path": str(xml_path),
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    append_log(
-        {
-            "uploaded_file": path.name,
-            "extracted_fields": parsed.to_dict(),
-            "final_mapped_voucher": voucher.to_dict(),
-            "success": True,
-            "xml_path": str(xml_path),
-        }
-    )
-    return {
-        "uploaded_file": path.name,
-        "extracted_fields": parsed.to_dict(),
-        "voucher": voucher.to_dict(),
-        "tally_xml": xml,
-        "xml_path": str(xml_path),
-        "json_path": str(json_path),
-    }
-
-
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}

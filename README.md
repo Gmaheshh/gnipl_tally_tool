@@ -6,7 +6,7 @@ Desktop-first internal tool for Gujarat Nippon International Pvt Ltd to convert 
 
 - Upload single or multiple supplier documents
 - Detect document type
-- Extract accounting fields using PDF text extraction, OCR, and optional LLM enrichment
+- Extract accounting fields using PDF text extraction, OCR, supplier templates, and generic fallback rules
 - Map values to supplier-specific Tally ledgers
 - Flag duplicate document numbers
 - Flag header total mismatches
@@ -78,16 +78,15 @@ Open:
 - Backend docs: `http://127.0.0.1:8000/docs`
 - Streamlit UI: `http://localhost:8501`
 
-## Optional LLM enrichment
+## Streamlit Community Cloud
 
-The extractor works without an LLM. If you want secondary parsing assistance:
+This project can run directly on Streamlit Community Cloud with:
 
-```bash
-export OPENAI_API_KEY="your_api_key"
-export OPENAI_MODEL="gpt-5-mini"
-```
+- Main file path: `review_ui.py`
+- Root `requirements.txt`
+- Root `packages.txt`
 
-The LLM pass is only used to improve field extraction after OCR/text capture. If no API key is present, the tool stays fully usable.
+On Streamlit Cloud, the app runs in Streamlit-only mode and does not require FastAPI.
 
 ## Tally posting
 
